@@ -876,9 +876,9 @@ class UniVLG(nn.Module):
         if self.cfg.USE_GHOST_POINTS and decoder_3d:
             scannet_pc_ = scatter_mean(scannet_pc, scannet_p2v, dim=1)
             scannet_p2v_ = (
-                torch.arange(scannet_pc.shape[1], device=scannet_pc.device)
+                torch.arange(scannet_pc_.shape[1], device=scannet_pc.device)
                 .unsqueeze(0)
-                .repeat(scannet_pc.shape[0], 1)
+                .repeat(scannet_pc_.shape[0], 1)
             )
 
         if self.cfg.SAVE_DATA_SAMPLE:
